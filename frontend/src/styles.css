@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #090909;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f4f4f5;
+}
+
+.court-texture {
+  background:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+    radial-gradient(circle at 15% 8%, rgba(246,195,67,0.08), transparent 24%),
+    linear-gradient(135deg, rgba(246,195,67,0.05), transparent 28%),
+    #090909;
+  background-size: 18px 18px, 18px 18px, auto;
+}
+
+.court-lines {
+  background:
+    linear-gradient(90deg, transparent 0 47%, rgba(246,195,67,0.7) 47% 49%, transparent 49%),
+    radial-gradient(circle at center, transparent 0 30%, rgba(246,195,67,0.55) 31% 32%, transparent 33%);
+}
+
+.page-title {
+  @apply text-[2rem] font-black leading-tight text-white md:text-5xl;
+}
+
+.eyebrow {
+  @apply text-xs font-black uppercase tracking-[0.2em] text-gold;
+}
+
+.section-heading {
+  @apply mb-3 flex items-end justify-between gap-4;
+}
+
+.section-heading h2 {
+  @apply text-xl font-black text-white md:text-2xl;
+}
+
+.section-heading a {
+  @apply text-sm font-bold text-gold;
+}
+
+.btn-primary {
+  @apply rounded-lg bg-gold px-4 py-3 text-sm font-black uppercase text-black shadow-[0_14px_28px_rgba(246,195,67,0.16)] transition hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-secondary {
+  @apply rounded-lg border border-gold/50 bg-black/40 px-4 py-3 text-sm font-black uppercase text-gold transition hover:bg-gold/10 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.icon-btn {
+  @apply grid h-10 w-10 place-items-center rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-300 transition hover:border-gold/50 hover:text-gold;
+}
+
+.field {
+  @apply grid gap-1 text-sm font-bold text-zinc-300;
+}
+
+.field input,
+.field select,
+.field textarea {
+  @apply w-full rounded-lg border border-zinc-700 bg-black px-3 py-3 text-base text-white outline-none transition focus:border-gold;
+}
+
+.hero-panel {
+  @apply relative overflow-hidden rounded-lg border border-gold/25 bg-black p-4 shadow-[0_20px_60px_rgba(0,0,0,0.45)] md:p-7;
+}
+
+.professional-card {
+  @apply rounded-lg border border-zinc-800 bg-court shadow-[0_18px_44px_rgba(0,0,0,0.28)];
+}
+
+.page-heading {
+  @apply flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end sm:gap-4;
+}
+
+.dashboard-grid {
+  @apply grid gap-4 md:grid-cols-3;
+}
+
+.map-shell {
+  @apply relative overflow-hidden rounded-lg border border-gold/30 bg-black shadow-gold;
+  min-height: 320px;
+}
+
+@media (min-width: 768px) {
+  .map-shell {
+    min-height: 360px;
+  }
+}
+
+.modal-sheet {
+  @apply max-h-[88vh] w-full overflow-y-auto rounded-t-xl border border-zinc-800 bg-asphalt p-4 shadow-[0_24px_80px_rgba(0,0,0,0.6)] md:max-h-[90vh] md:max-w-2xl md:rounded-xl md:p-5;
+}
+
+.map-shell .maplibregl-canvas {
+  outline: none;
+}
+
+.map-shell .maplibregl-ctrl-group {
+  border: 1px solid rgba(246, 195, 67, 0.35);
+  background: rgba(9, 9, 9, 0.88);
+}
+
+.map-shell .maplibregl-ctrl button {
+  background-color: transparent;
+  color: #f6c343;
+}
+
+.map-shell .maplibregl-ctrl button span {
+  filter: invert(84%) sepia(68%) saturate(763%) hue-rotate(338deg) brightness(101%) contrast(93%);
+}
+
+.map-shell .maplibregl-popup-content {
+  border: 1px solid rgba(246, 195, 67, 0.35);
+  border-radius: 8px;
+  background: #090909;
+  color: #f4f4f5;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+.map-shell .maplibregl-popup-tip {
+  border-top-color: #090909;
+}
+
+.map-badge {
+  @apply pointer-events-none absolute left-3 top-3 rounded-lg border border-gold/30 bg-black/85 px-3 py-2 text-xs uppercase text-zinc-400 backdrop-blur;
+}
+
+.map-badge strong {
+  @apply ml-2 text-gold;
+}
+
+.court-marker {
+  display: grid;
+  height: 42px;
+  width: 42px;
+  place-items: center;
+  border: 2px solid #090909;
+  border-radius: 999px 999px 999px 4px;
+  background: #f6c343;
+  color: #090909;
+  cursor: pointer;
+  transform: rotate(-45deg);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.court-marker span {
+  display: grid;
+  height: 25px;
+  width: 25px;
+  place-items: center;
+  border-radius: 999px;
+  background: #090909;
+  color: #f6c343;
+  font-size: 13px;
+  font-weight: 900;
+  transform: rotate(45deg);
+}
+
+.court-marker.is-selected {
+  background: #ffffff;
+  box-shadow: 0 0 0 5px rgba(246, 195, 67, 0.24), 0 16px 34px rgba(0, 0, 0, 0.6);
+}
