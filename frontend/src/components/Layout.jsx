@@ -1,7 +1,6 @@
 import { Crown, Dumbbell, Home, MapPin, Plus, Trophy, UserRound } from "lucide-react";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import otcMark from "../assets/otc-mark.svg";
 import CreateCourtModal from "./CreateCourtModal.jsx";
 
 const navItems = [
@@ -22,7 +21,7 @@ export default function Layout({ children }) {
       <header className="sticky top-0 z-20 border-b border-zinc-800/80 bg-asphalt/92 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-3">
-            <img src={otcMark} alt="Own The Court mark" className="h-10 w-10 rounded-lg ring-1 ring-gold/30" />
+            <img src="/icons/main-logo.png" alt="Own The Court" className="h-12 w-12 rounded-lg object-cover ring-1 ring-gold/30" />
             <div>
               <p className="text-sm font-black uppercase tracking-[0.18em] text-gold">Own The Court</p>
               <p className="hidden text-xs text-zinc-400 sm:block">Find your court. Build your game. Own the crown.</p>
